@@ -9,6 +9,10 @@ Where
 - `event` is the name of the event that occurred, and is one of the event listed below in [Events](#events)
 - `command data` is an optional space separated set of data components dependent on the command that add context to the command
 
+> Note: Whilst each command data component is space separated, there is no guarantee that a command data component does not contain a space.
+        Events should only have their last data component able to contain spaces, and should indicate if their data components may contain
+        spaces.
+
 ## Events
 The event defines what happened at that timestamp, it is often paired with some data that describes the event. 
 Events names are always lowercase and never have spaces.
@@ -63,6 +67,8 @@ In the case where the position event is paired with another, both events will ha
 The event that fires when a player dies.
 
 This event takes the death message translation key as a string, and, if they were killed by another entity, the name of the entity that killed them. For example, if the player was killed by a skeleton shooting them with an arrow, the data stored will be: `death.attack.arrow Skeleton`. 
+
+The `killer` data component may contain spaces.
 
 This event should be immediately followed by a position event, denoting the player's position when they died.
 
